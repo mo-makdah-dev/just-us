@@ -27,7 +27,7 @@ Games, subscriptions and photo uploads remain outside this release. Signed-in ro
 - Account deletion requires a recent sign-in; deleted accounts lose their connections/invitations and other sessions.
 - Recovery keys are random, hashed at rest, shown once, single use, and replaced after reset. No email recovery is promised.
 - Guest and account state migrates to schema version 4. Storage keeps a private pre-upgrade snapshot transactionally, with at most three schema versions and 30-day expiry on subsequent writes.
-- Backup/export and restore CLI with checksums, schema validation, and a backup of current state before restore. Restores discard old browser sessions, ephemeral rooms, receipts, and invitations, so old cookies are not revived.
+- Backup/export and restore CLI with checksums, schema validation, and a backup of current state before restore. Restores discard old browser sessions, **all rooms (including saved account rooms)**, receipts, and invitations, so old cookies are not revived. This describes the current implementation; saved-room preservation is not implemented by restore.
 - Readiness/liveness endpoints; no private answers, passwords, or token payloads in normal server logs.
 - Safe fixed-palette pixel data, not user-authored SVG/HTML. Guests cannot send custom art through room input.
 - Explicit connection consent, special-person uniqueness inside the authoritative write queue, ownership checks, private per-viewer pet names, and block/remove controls.

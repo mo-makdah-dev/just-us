@@ -141,8 +141,130 @@ license-compatibility certification is claimed while the project is unlicensed.
 These behaviors are left intact. No new games, UI redesign, architectural
 refactoring, performance work or manufactured defects are part of preparation.
 
+### Additional verified tooling limitations
+
+`recordGameScore` in `apps/server/src/games/scores.ts` deliberately ignores
+non-account identities. Guests can play, but do not receive stored scoreboard
+rows. The existing `smoke:tic-tac-toe` script still demands two guest scoreboard
+rows and therefore fails its result assertion under the current policy. This
+is a stale tooling expectation, not evidence that a guest match cannot finish.
+Some existing browser tests likewise target superseded controls such as the
+"My account" button and old "Play mode" selector.
+
 ## Verification and final changes
 
-Pending at initial audit: dependency installation, type/build/tests, local runtime,
-reachable-history scan and installed license notices. This host is Windows;
-Linux compatibility must be distinguished from native Linux execution evidence.
+The initial audit was committed before cleanup as `5e08e8e`. No application
+source, test, direct dependency range or license has been changed.
+
+| Change | Reason |
+| --- | --- |
+| `README.md`, `docs/SETUP.md` | Correct fresh-checkout setup and distinguish local SQLite from production-backed preview; correct game registration description |
+| `docs/OFFLINE_DEVELOPMENT.md` | Explicit Linux environment, mirrored package/browser prerequisites, test commands and local-only operation |
+| `.env.example` | Explain Linux paths and isolated versus hosted commands; keep all service credentials blank |
+| `.gitignore` | Exclude local exports, database variants, credential files and TypeScript cache |
+| `docs/RELEASE_READINESS.md` | Correct restore's actual deletion of saved rooms |
+| `package-lock.json` | Five compatible transitive updates to resolve advisory findings, preserving direct dependencies |
+| This report | Initial audit, evidence, verification and remaining concerns |
+
+No tracked `dist`, `node_modules`, runtime databases or test reports needed
+removal. Historical screenshots are referenced evidence and were retained.
+There was no verified-unused obsolete source file to remove.
+
+The locked dependency updates are `body-parser` 2.3.0 → 2.4.0, `engine.io`
+6.6.11 → 6.6.13, `engine.io-client` 6.6.7 → 6.6.9, `socket.io-adapter`
+2.5.8 → 2.5.9 and `ws` 8.21.3 → 8.23.2. The initial online `npm audit`
+reported five high-severity affected packages; after the compatible updates it
+reported **zero vulnerabilities** on the audit date. No exploit tooling or
+proof-of-concept code was added. Advisory coverage is not a security guarantee.
+
+The installed `xmlhttprequest-ssl` 2.1.2 `LICENSE` supplies the MIT permission
+notice missing from its lockfile metadata. The 244 platform-inclusive lockfile
+entries declare: 226 MIT, 5 Apache-2.0, 7 ISC, 2 BSD-3-Clause, 2 MPL-2.0,
+1 0BSD and that one missing declaration. Native distribution component notices
+and the third-party reference PNG permissions remain outside this metadata check.
+
+The history scan inspected 667 reachable Git objects, including all 382 file
+blobs, across the fetched baseline history. It checked provider token patterns,
+private-key headers, credential-bearing PostgreSQL URLs, JWTs and email patterns,
+without printing matched values. Four matches in blob
+`2d94cbdbf27b37f0e85ce99d32a7997596134640`, `tests/unit/cloud.test.ts` lines
+13/16/19, are synthetic test URLs; inspection confirmed they are not real
+credentials. An expanded pass additionally checked Google/Render/Supabase key
+formats and literal credential assignments: its 64 candidates were confined to
+synthetic test fixtures, including historical versions. No real credential was
+identified by these scans. Binary image
+contents were excluded from text pattern matching. No history was rewritten;
+unreachable server-side objects, GitHub secrets and production stores were not
+available for inspection.
+
+| Check | Result |
+| --- | --- |
+| Locked dependency installation | `npm ci --no-audit --no-fund` passed (244 packages); the initial restricted-network attempt failed inside npm |
+| Type checking | `npm run check` passed before and after dependency changes |
+| Build | `npm run build` passed before and after dependency changes |
+| Unit/integration | Final `STATE_TOOL_COMPILED=1 npm test`: **20 files, 146 tests passed**; includes real embedded PostgreSQL tests |
+| Initial sandbox suite | All 146 assertions passed, but PostgreSQL `afterAll` shutdown timed out and made the suite fail; normal local process permissions resolved this |
+| Browser prerequisite | Initial run failed all 27 tests because Chromium was absent; installed matching Playwright Chromium in the parent workspace, outside Git |
+| Browser suite with Chromium | `E2E_COMPILED=1 npm run test:e2e`: **18 passed, 9 failed** in 11.4 minutes; failures retained, detailed below |
+| Isolated development runtime | `npm run dev:isolated` started with blank cloud settings and a fresh `.runtime` SQLite database; `/health` and `/ready` passed |
+| Browser local-only smoke | Chromium rendered a guest room and tic-tac-toe waiting screen; 39 local HTTP requests and 2 local WebSockets, **0 external requests**, with non-local browser traffic blocked |
+| Existing game smoke | `npm run smoke:tic-tac-toe` failed its guest-score result assertion; temporary smoke room was removed in `finally`; script preserved |
+| Lint | No lint script/configured lint command exists |
+| Native Linux installation/type/build | Passed on Ubuntu x64 using portable Node 24.11.0 and a fresh `npm ci` from the committed source/lockfile; no system packages/users changed |
+| Native Linux tests | **20 files passed; 145 tests passed, 1 skipped** (the existing Windows-only DPAPI test) |
+| Linux without internet | The same 145 tests passed in a separate network namespace with only loopback and no external routes; local SQLite + Vite development runtime also passed readiness and served the frontend |
+| Linux built runtime | Compiled server passed SQLite readiness and served built frontend assets with blank cloud settings |
+
+Local network attempts from the Windows sandbox also failed to reach the
+disposable server. Running it and the checks with normal local process/network
+permissions resolved connectivity. A browser retry initially encountered a
+leftover test server on port 3211; only the identified server from this task was
+stopped before retrying. These are verification-environment failures, distinct
+from the retained stale test assertions.
+
+Offline **application runtime** is verified on Linux as well as locally on
+Windows. Linux verification used a disposable non-root `nobody` process and
+portable Node whose archive hash matched the official release checksum. Normal
+and disconnected-network test runs included real embedded PostgreSQL. No
+production accounts, APIs or data were used. Exact target mirror coverage,
+Linux browser libraries and the 4 CPU/16 GB resource budget remain unverified
+in the future target workspace. Dependency
+and browser provisioning and npm advisory queries intentionally used internet.
+
+Remaining distribution/compliance decisions: choose an explicit repository
+license if desired; clear third-party reference image rights; independently
+confirm artwork ownership and screenshot data provenance. No prohibited
+application functionality was identified; this is a bounded review, not an
+eligibility determination by a future project operator.
+
+### Browser failures retained
+
+| Test location | Observed failure |
+| --- | --- |
+| `tests/e2e/accounts.spec.ts:4` | Waits for obsolete "My account" button |
+| `tests/e2e/non-game-audit.spec.ts:11` | 120-second timeout; teardown reports closed context; complete root cause not isolated |
+| `tests/e2e/people-studio.spec.ts:17` | Waits for obsolete "My account" button |
+| `tests/e2e/room-design.spec.ts:5` | Expects "Colour Hue" preview; current game catalogue contains only tic-tac-toe |
+| `tests/e2e/rooms-v2.spec.ts:13` | 120-second timeout; teardown reports closed context; complete root cause not isolated |
+| `tests/e2e/rooms.spec.ts:20` | After owner deletes a room, another browser does not show the expected "Different places" heading; final-state mismatch remains unresolved |
+| `tests/e2e/rooms.spec.ts:71` | Expects nickname field directly after opening an invitation; current flow first offers guest/sign-in choice |
+| `tests/e2e/tic-tac-toe.spec.ts:23` | Same outdated invitation-entry expectation |
+| `tests/e2e/tic-tac-toe.spec.ts:57` | Expects old "Play mode" selector; current waiting screen uses mode radio controls |
+
+The current `visual-game.spec.ts` waiting-room, readiness, modes, multiplayer
+play and audio-preference test passed. Other passing checks include responsive
+surfaces, invitation entry, profile editing, room naming, room links, game
+permissions, password editing, route guards and targeted accessibility checks.
+Passing focused checks do not resolve the nine full-suite failures. No test was
+changed, skipped or weakened for preparation. Browser traces, screenshots and
+error contexts remain under ignored `test-results/` in the local checkout.
+
+### Review branch and commits
+
+Review: https://github.com/mo-makdah-dev/just-us/tree/chore/repository-readiness
+
+- `5e08e8e`: initial audit before cleanup.
+- `2610dc6`: compatible transitive dependency advisory fixes.
+- The final documentation/hygiene commit on this branch contains the remaining
+  files in the change inventory above; use `git log master..chore/repository-readiness`
+  for its full hash. Original `master` history is preserved as an ancestor.

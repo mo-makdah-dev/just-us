@@ -1,12 +1,28 @@
 # Just Us
 
-A private little space for your people: up to four occupants, one-hour guest rooms, saved account rooms, single-use membership/visitor invitations and signed-in room chat. Pixel profiles, accepted friends and one mutual special person are included. Games arrive later. See [Rooms v2](docs/ROOMS_V2_RELEASE.md) for the current product rules.
+A private little space for your people: up to four occupants, one-hour guest rooms, saved account rooms, single-use membership/visitor invitations and signed-in room chat. Pixel profiles, accepted friends and one mutual special person are included, alongside playable tic-tac-toe. See [Rooms v2](docs/ROOMS_V2_RELEASE.md) for the room rules.
 
 **Live experiment:** https://just-us-c7ee609b.onrender.com — see [verified hosted release](docs/HOSTED_RELEASE.md). Create an online account there; local accounts remain separate.
 
 ## Try it locally
 
-Node 24 LTS is required. Dependencies are already installed in this checkout.
+Node 24 LTS is required. Install the locked dependencies in a fresh checkout:
+
+```sh
+npm ci
+npm run dev:isolated
+```
+
+Open **http://localhost:3210**. This runs the local backend and SQLite without
+cloud accounts or credentials. For Linux, explicit local environment settings,
+offline dependency/browser provisioning and verification commands, follow
+[isolated development](docs/OFFLINE_DEVELOPMENT.md). See the
+[repository readiness audit](docs/REPOSITORY_READINESS.md) for licensing,
+compliance concerns and verified limitations.
+
+### Online-data preview (requires internet)
+
+The following command and the Windows launcher connect to the hosted service:
 
 ```powershell
 npm run dev
@@ -46,7 +62,7 @@ npm start
 
 `npm start` serves the production frontend build locally. `npm run dev` serves local frontend source with the hosted API. `npm run dev:isolated` runs a separate local backend and SQLite database with Vite development middleware. Browser tests launch a separate test server on port 3211 and temporary isolated SQLite data. Integration tests use temporary ephemeral servers and in-memory databases. Neither test suite needs production credentials.
 
-Source layout follows [PROJECT_PLAN.md](PROJECT_PLAN.md). Shared browser protocol types contain no canonical private state. Future game rules use `packages/game-core` and register independently; no game is registered yet.
+Source layout follows [PROJECT_PLAN.md](PROJECT_PLAN.md). Shared browser protocol types contain no canonical private state. The current game registry is `apps/server/src/games/registry.ts`; tic-tac-toe is registered there. See [adding a game](docs/ADDING_GAME.md). `packages/game-core` retains the older Phase 1 interface.
 
 ## External setup and deployment
 

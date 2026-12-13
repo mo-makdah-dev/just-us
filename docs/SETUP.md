@@ -6,7 +6,9 @@ Updated October 16, 2026. Local experimentation is ready without external accoun
 
 ## 1. Testing on this computer — nothing external
 
-Open `Start Just Us.cmd` or run `npm run dev`, then visit **http://localhost:3210**. Use your normal browser for one person and a private/incognito window for the second. Do not use two ordinary tabs to simulate two people.
+Install Node 24 and run `npm ci` in a fresh checkout, then run `npm run dev:isolated` and visit **http://localhost:3210**. Follow [isolated development](OFFLINE_DEVELOPMENT.md) for Linux and offline setup. Use your normal browser for one person and a private/incognito window for the second. Do not use two ordinary tabs to simulate two people.
+
+`Start Just Us.cmd` and `npm run dev` now run an **online-data preview** backed by the hosted production service. They are not the isolated setup described in this section.
 
 Local rooms and free username accounts are stored under `%LOCALAPPDATA%/JustUs/rooms.sqlite` on Windows. Existing temporary room data is copied automatically on first startup; the original is retained. Use `SQLITE_PATH` in `.env` to override the location. Do not put runtime databases in the source repository or OneDrive.
 
