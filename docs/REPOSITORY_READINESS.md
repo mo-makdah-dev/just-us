@@ -48,7 +48,7 @@ The reachable baseline history review inspected 684 objects and 391 file blobs. 
 
 All 43 reachable image blobs consist of five third-party reference screenshots and 38 historical synthetic application screenshots. The latter match the earlier complete visual audit and contain no newly introduced image blobs. The owner confirmed source/artwork distribution permission and absence of confidential employer/client content on December 14, 2026. The five third-party screenshots remain in authentic history; no rights are asserted for those historical blobs. Current source and the source package omit them. The ZIP excludes Git history and its author metadata.
 
-The repository remains public and has no project-wide open-source license. [Third-party notices](THIRD_PARTY_NOTICES.md) and [the exact dependency inventory](DEPENDENCY_LICENSES.csv) document dependency metadata and asset origin. Required dependency notices are retained in their distributions. No blanket upstream provenance or legal certification is claimed.
+The repository remains public. The maintenance baseline had no project-wide open-source license; a subsequent licensing-only update adds the [MIT License](../LICENSE) for owner-held application source, documentation and source-generated artwork. [Third-party notices](THIRD_PARTY_NOTICES.md) and [the exact dependency inventory](DEPENDENCY_LICENSES.csv) document dependency metadata and asset origin. Required dependency notices are retained in their distributions. No blanket upstream provenance or legal certification is claimed.
 
 ## Verification
 
@@ -73,6 +73,6 @@ See [testing](TESTING.md) for exact commands and [offline development](OFFLINE_D
 
 ## Portability and remaining limits
 
-See [known limitations](KNOWN_LIMITATIONS.md): one state owner, aggregate persistence, WebSocket-only transport, in-memory rate limits, bounded chat, and restore's deliberate deletion of all rooms. Google stays disabled locally. SQLite is Node's experimental built-in API. A project's lack of a broad open-source license does not change dependency licenses.
+See [known limitations](KNOWN_LIMITATIONS.md): one state owner, aggregate persistence, WebSocket-only transport, in-memory rate limits, bounded chat, and restore's deliberate deletion of all rooms. Google stays disabled locally. SQLite is Node's experimental built-in API. The project's MIT license does not change dependency licenses or grant rights in third-party material.
 
 The historical third-party reference-image rights remain undocumented; those images are excluded from current source/distribution without altering history. Ownership of current source/artwork is confirmed by the owner. Exact third-party mirror coverage and physical devices depend on the target environment. Linux checks used four CPUs and a host with approximately 7.6 GiB RAM, within the intended four-core/16 GB budget; no formal peak-memory benchmark was performed. Source ZIP generation and fresh extraction checks are recorded in the accompanying release report.
