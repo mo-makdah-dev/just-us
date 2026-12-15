@@ -23,3 +23,14 @@ backups/
 *.pem
 *.key
 *.tsbuildinfo
+# Local agent instructions and workflows are outside the distributed application.
+AGENTS.md
+SKILL.md
+.agents/
+.codex/
+.claude/
+.cursor/
+skills/
+.github/agents/
+.github/prompts/
+.github/copilot-instructions.md

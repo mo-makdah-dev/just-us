@@ -3,10 +3,11 @@ import { join, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { protectCredential } from './cloud.js';
+import { onlineOrigin } from './online-origin.js';
 
 const privateDir = join(process.env.LOCALAPPDATA || join(homedir(), '.local', 'share'), 'JustUs', 'deployment');
 const state = JSON.parse(readFileSync(join(privateDir, 'resources.json'), 'utf8'));
-if (!/^[a-z]{20}$/.test(state.project) || !/^srv-[a-z0-9]+$/.test(state.service) || state.url !== 'https://just-us-c7ee609b.onrender.com') throw new Error('Review the recorded Just Us deployment first.');
+if (!/^[a-z]{20}$/.test(state.project) || !/^srv-[a-z0-9]+$/.test(state.service) || state.url !== onlineOrigin()) throw new Error('Review the recorded Just Us deployment first.');
 const supabaseUrl = `https://${state.project}.supabase.co`;
 const callback = `${supabaseUrl}/auth/v1/callback`;
 function cli(args: string[], env: Record<string, string> = {}) {

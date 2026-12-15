@@ -1,3 +1,5 @@
+> Deployment addresses and resource identifiers in this historical document are illustrative placeholders. Configure your own deployment explicitly.
+
 > Historical implementation record. This document describes its original phase. The current application includes tic-tac-toe single matches, knockout tournaments, leagues and spectators. See [current architecture](ARCHITECTURE.md), [local development](LOCAL_DEVELOPMENT.md) and [verification](REPOSITORY_READINESS.md).
 
 # Just Us — live experimental release
@@ -6,13 +8,13 @@ Verified October 16, 2026.
 
 **Current update: [Rooms v2](ROOMS_V2_RELEASE.md).** Four occupants, one-hour/five-empty-minute guest rooms, persistent account rooms, one-use membership/visitor codes, a friend-invitation inbox and signed-in room chat are now implemented. The original two-person verification below is historical evidence; v2 includes its own migration and hosted checks.
 
-**Website:** https://just-us-c7ee609b.onrender.com
+**Website:** https://your-app.example.invalid
 
 **Private source:** https://github.com/mo-makdah-dev/just-us
 
-**Hosting dashboard:** https://dashboard.render.com/web/srv-db94vhc9v7es739i7u70
+**Hosting dashboard:** https://dashboard.render.com/web/YOUR-SERVICE
 
-**Database dashboard:** https://supabase.com/dashboard/project/wiwvucypkmwxqqcgmvnd
+**Database dashboard:** https://supabase.com/dashboard/project/YOUR-PROJECT
 
 ## What you do now
 
@@ -23,7 +25,7 @@ No additional hosting setup or domain purchase is required for this experiment. 
 ## Provisioned resources
 
 - Private GitHub repository `mo-makdah-dev/just-us`.
-- Dedicated Supabase project `just-us-c7ee609b`, in your confirmed Free organization. The unrelated existing project was untouched.
+- Dedicated Supabase project `your-project-name`, in your confirmed Free organization. The unrelated existing project was untouched.
 - Render **Free** Node web service, one desired instance, Virginia region, with automatic deployments initially disabled.
 - Server-only database secret file and the official Supabase root CA. Certificate and hostname verification remain enabled. The website origin derives from Render's assigned HTTPS URL.
 - Database password encrypted locally with Windows DPAPI; resource IDs stored under `%LOCALAPPDATA%/JustUs/deployment`. No credentials are recorded here.

@@ -1,3 +1,5 @@
+> Deployment addresses and resource identifiers in this historical document are illustrative placeholders. Configure your own deployment explicitly.
+
 # Google authentication activation
 
 Use the existing Supabase Auth server-side PKCE flow. Keep username/password accounts and Google identities separate; never merge accounts by nickname or email. Preserve guest seats, room invitations and people invitations across the external sign-in redirect.
@@ -11,10 +13,10 @@ Use the existing Supabase Auth server-side PKCE flow. Keep username/password acc
 
 ## Exact destinations
 
-- Google redirects to Supabase: `https://wiwvucypkmwxqqcgmvnd.supabase.co/auth/v1/callback`
-- Supabase redirects to the website: `https://just-us-c7ee609b.onrender.com/auth/callback`
+- Google redirects to Supabase: `https://YOUR-PROJECT.supabase.co/auth/v1/callback`
+- Supabase redirects to the website: `https://your-app.example.invalid/auth/callback`
 - Supabase redirects to local preview: `http://localhost:3210/auth/callback`
-- Website origin: `https://just-us-c7ee609b.onrender.com`
+- Website origin: `https://your-app.example.invalid`
 - Local origin: `http://localhost:3210`
 
 See [Supabase's official Google guide](https://supabase.com/docs/guides/auth/social-login/auth-google). Google Cloud credentials and actual consent are external prerequisites; having the code installed does not mean Google login is active.
@@ -25,19 +27,20 @@ See [Supabase's official Google guide](https://supabase.com/docs/guides/auth/soc
 2. Open **Google Auth Platform** and use **Get started** if offered. Set the app name to **Just Us**, select your own support/contact email, and choose **External** for personal Google accounts. Complete Google's required confirmations yourself.
 3. For the experiment, keep the audience in Testing and add the Google accounts you intend to test with where the console asks for test users.
 4. Under **Clients**, create an OAuth client of type **Web application**, named **Just Us website**.
-5. Authorized JavaScript origins: `https://just-us-c7ee609b.onrender.com` and `http://localhost:3210`.
-6. Authorized redirect URI: `https://wiwvucypkmwxqqcgmvnd.supabase.co/auth/v1/callback`.
+5. Authorized JavaScript origins: `https://your-app.example.invalid` and `http://localhost:3210`.
+6. Authorized redirect URI: `https://YOUR-PROJECT.supabase.co/auth/v1/callback`.
 7. Download the client's JSON to a private local folder outside this repository/OneDrive. Do not paste the secret into chat. Give the assistant its file path so the remaining setup can use the authenticated CLIs.
 
 The activation helper validates a Web client and its exact callback, backs up its configuration encrypted with Windows DPAPI, sets only the intended Supabase Auth options, checks provider availability, updates two specific Render environment variables, and writes the local app's Supabase URL/publishable key. Google client secrets stay with Supabase and the private local credential file/backup.
 
 ```powershell
+$env:JUST_US_ONLINE_ORIGIN = 'https://your-app.example.invalid'
 npx tsx scripts/google-auth.ts status
 npx tsx scripts/google-auth.ts enable "C:/private/path/downloaded-google-client.json"
 npm run cloud -- deploy
 ```
 
-Restart local preview after activation. The helper does not deploy by itself. It also does not create a Google Cloud project/client or complete consent on your behalf.
+Replace the illustrative `.invalid` origin with your own website. The helper requires this explicit origin to match the deployment recorded outside the repository. Restart local preview after activation. The helper does not deploy by itself. It also does not create a Google Cloud project/client or complete consent on your behalf.
 
 Google sign-in currently creates/uses a Google-specific Just Us profile. It does not automatically merge with an existing username/password profile. Existing profiles remain intact. Account linking would require a separate, explicitly authenticated linking flow.
 

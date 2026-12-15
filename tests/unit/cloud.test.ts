@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import { protectCredential, redact, renderArguments, sessionUrl } from '../../scripts/cloud.js';
 
+// All connection details, passwords and token strings below are synthetic fixtures.
+
 it('creates a free one-instance service without putting database credentials in CLI arguments', () => {
   const args = renderArguments('https://github.com/example/just-us', 'just-us-example', 'C:/private/upload.env');
   expect(args[args.indexOf('--plan') + 1]).toBe('free');
