@@ -1,6 +1,6 @@
 # Third-party notices and asset provenance
 
-Reviewed December 14, 2026. The repository has no project-wide open-source license; no license is added by this maintenance release. Dependencies retain their own licenses. This document records evidence and provenance, not a transfer of rights in third-party material.
+Reviewed December 14, 2026. The original application source, documentation and source-generated artwork owned by the repository owner are available under the [MIT License](../LICENSE). Dependencies retain their own licenses. Third-party branding and historical third-party reference images are excluded from this grant. This document records evidence and provenance, not a transfer of rights in third-party material.
 
 ## Dependencies
 
