@@ -1,3 +1,5 @@
+> Current local setup: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md). Ordinary `npm run dev` is isolated; online commands below are explicit hosted operations.
+
 # Your free online experiment
 
 Checked October 16, 2026. You already have GitHub. You still need Render and Supabase accounts. Keep both on their **Free** plans. No domain purchase is needed.
@@ -80,4 +82,4 @@ Username sign-in is sufficient. For Google, follow [ACCOUNT_SETUP.md](ACCOUNT_SE
 
 ## Local testing today
 
-Double-click `Start Just Us.cmd` and visit [localhost:3210](http://localhost:3210). The launcher waits until the app is ready or reuses a healthy existing server. Keep its server window open. No cloud account or database installation is needed. Use a private window for the second person's seat; ordinary tabs share an identity.
+Double-click `Start Just Us Online.cmd` and visit [localhost:3210](http://localhost:3210). The launcher waits until the app is ready or reuses a healthy existing server. Keep its server window open. No cloud account or database installation is needed. Use a private window for the second person's seat; ordinary tabs share an identity.

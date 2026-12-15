@@ -27,7 +27,7 @@ Games, subscriptions and photo uploads remain outside this release. Signed-in ro
 - Account deletion requires a recent sign-in; deleted accounts lose their connections/invitations and other sessions.
 - Recovery keys are random, hashed at rest, shown once, single use, and replaced after reset. No email recovery is promised.
 - Guest and account state migrates to schema version 4. Storage keeps a private pre-upgrade snapshot transactionally, with at most three schema versions and 30-day expiry on subsequent writes.
-- Backup/export and restore CLI with checksums, schema validation, and a backup of current state before restore. Restores discard old browser sessions, ephemeral rooms, receipts, and invitations, so old cookies are not revived.
+- Backup/export and restore CLI with checksums, schema validation, and a backup of current state before restore. Restores discard old browser sessions, **all rooms (including saved account rooms)**, receipts, and invitations, so old cookies are not revived. This describes the current implementation; saved-room preservation is not implemented by restore.
 - Readiness/liveness endpoints; no private answers, passwords, or token payloads in normal server logs.
 - Safe fixed-palette pixel data, not user-authored SVG/HTML. Guests cannot send custom art through room input.
 - Explicit connection consent, special-person uniqueness inside the authoritative write queue, ownership checks, private per-viewer pet names, and block/remove controls.
@@ -81,6 +81,6 @@ npm run backup -- C:/path/to/private/just-us-backup.json
 npm run restore -- C:/path/to/private/just-us-backup.json --confirm-restore
 ```
 
-The tools honor `.env`, `SQLITE_PATH`, `DATABASE_URL`, and `DATABASE_CA_FILE`. Restoration validates the backup on an isolated database before opening the target, backs up the previous target, and then writes the validated state. Users must sign in again after restore. Backups contain private profiles, relationship labels, and credential hashes: restrict access, encrypt off-host copies, and define retention. Deleting an account removes it from live state; older backup copies expire through the documented retention/operations process.
+The tools honor `.env`, `SQLITE_PATH`, `DATABASE_URL`, and `DATABASE_CA_FILE`. Restoration validates the backup on an isolated database before opening the target, backs up the previous target, and then writes the validated state. Restore clears all rooms (including saved account rooms), sessions and invitations. Accounts and their recoverable profiles remain; users must sign in again after restore. Backups contain private profiles, relationship labels, and credential hashes: restrict access, encrypt off-host copies, and define retention. Deleting an account removes it from live state; older backup copies expire through the documented retention/operations process.
 
 For external configuration, see [SETUP.md](SETUP.md) and [ACCOUNT_SETUP.md](ACCOUNT_SETUP.md).

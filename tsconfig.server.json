@@ -9,6 +9,6 @@
     "types": ["node"],
     "sourceMap": true
   },
-  "include": ["apps/server/src/**/*.ts", "packages/protocol/src/**/*.ts", "scripts/state-tool.ts"],
+  "include": ["apps/server/src/**/*.ts", "packages/protocol/src/**/*.ts", "scripts/state-tool.ts", "scripts/isolated.ts"],
   "exclude": ["node_modules", "dist", "tests"]
 }

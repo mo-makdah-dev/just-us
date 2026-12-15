@@ -1,3 +1,5 @@
+> Historical implementation record. This document describes its original phase. The current application includes tic-tac-toe single matches, knockout tournaments, leagues and spectators. See [current architecture](ARCHITECTURE.md), [local development](LOCAL_DEVELOPMENT.md) and [verification](REPOSITORY_READINESS.md).
+
 # Phase 2 — free accounts and guest experience
 
 Status: local implementation complete; live Google OAuth verification awaits external configuration. No games, buddies, or payments added.

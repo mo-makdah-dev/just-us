@@ -8,7 +8,7 @@ import type { Storage } from './storage.js';
 import { googleOAuth, type GoogleConfig } from './oauth.js';
 import { z } from 'zod';
 
-type Settings = { origin: string; production?: boolean; trustProxy?: number; frontend?: string; clock?: () => number; google?: GoogleConfig; testAuthIpLimit?: number; testApiIpLimit?: number; testRoomIpLimit?: number };
+type Settings = { origin: string; production?: boolean; isolated?: boolean; trustProxy?: number; frontend?: string; clock?: () => number; google?: GoogleConfig; testAuthIpLimit?: number; testApiIpLimit?: number; testRoomIpLimit?: number; testHandshakeIpLimit?: number };
 export async function createApplication(storage: Storage, settings: Settings) {
   const oauth = googleOAuth(settings.google, settings.origin);
   const rooms = new Rooms(storage, settings.clock, oauth.configured);
@@ -63,7 +63,7 @@ export async function createApplication(storage: Storage, settings: Settings) {
     }
     next();
   });
-  app.get('/health', (_req, res) => res.json({ ok: true, service: 'just-us' }));
+  app.get('/health', (_req, res) => res.json({ ok: true, service: 'just-us', ...(settings.isolated ? { mode: 'isolated' } : {}) }));
   app.get('/ready', async (_req, res) => {
     try { await storage.load(); res.json({ ok: true, storage: storage.kind }); }
     catch { res.status(503).json({ ok: false }); }
@@ -191,7 +191,7 @@ export async function createApplication(storage: Storage, settings: Settings) {
     try {
       const token = tokenFrom(socket.request.headers.cookie);
       const sessionId = token ? hash(token) : '';
-      limit(`handshake:${socket.handshake.address}`, 60, 60000);
+      limit(`handshake:${socket.handshake.address}`, settings.production ? 60 : settings.testHandshakeIpLimit ?? 60, 60000);
       if (socket.handshake.headers.origin !== settings.origin || !rooms.validCsrf(sessionId, socket.handshake.auth.csrf)) throw new AppError('SESSION_EXPIRED', 'Refresh the page to reconnect.', 401);
       socket.data.sessionId = sessionId;
       next();

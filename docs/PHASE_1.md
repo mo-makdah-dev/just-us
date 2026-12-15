@@ -1,3 +1,5 @@
+> Historical implementation record. This document describes its original phase. The current application includes tic-tac-toe single matches, knockout tournaments, leagues and spectators. See [current architecture](ARCHITECTURE.md), [local development](LOCAL_DEVELOPMENT.md) and [verification](REPOSITORY_READINESS.md).
+
 # Phase 1 — implementation checkpoint
 
 Status: local implementation delivered. Dependencies installed under the user's explicit authorization. Hosted PostgreSQL and internet-device verification remain pending external account setup.

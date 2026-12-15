@@ -14,3 +14,12 @@ supabase/.branches/
 *.sqlite-shm
 *.sqlite-wal
 *.secret
+# Local database exports and credential files must stay out of source control.
+backups/
+*.db
+*.db-shm
+*.db-wal
+*.dpapi
+*.pem
+*.key
+*.tsbuildinfo

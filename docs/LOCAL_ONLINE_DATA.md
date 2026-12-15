@@ -1,6 +1,8 @@
+> Current local setup: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md). Ordinary `npm run dev` is isolated; online commands below are explicit hosted operations.
+
 # Local frontend with online data
 
-Run `npm run dev` or double-click `Start Just Us.cmd`, then open http://localhost:3210.
+Run `npm run dev:online` or double-click `Start Just Us Online.cmd`, then open http://localhost:3210.
 
 The local frontend forwards API and Socket.IO traffic over verified HTTPS to the hosted service. That server remains the sole writer to the live PostgreSQL database. Accounts, rooms and profile changes use real online data. No database credentials are copied into frontend code.
 

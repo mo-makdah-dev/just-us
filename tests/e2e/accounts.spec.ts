@@ -9,6 +9,7 @@ test('guest upgrades in the room, saves a profile, signs out, and signs back in'
   await page.getByRole('button', { name: 'Create our little room' }).click();
   await expect(page.getByText('Room connected', { exact: true })).toBeVisible();
   const code = await page.getByTestId('room-code').inputValue();
+  const roomUrl = page.url();
   await page.getByRole('button', { name: 'Join free', exact: false }).first().click();
   const dialog = page.getByRole('dialog', { name: 'Create a free account' });
   await expect(dialog).toBeVisible();
@@ -20,7 +21,7 @@ test('guest upgrades in the room, saves a profile, signs out, and signs back in'
   await expect(page.getByRole('heading', { name: 'Account Alex', exact: true })).toBeVisible();
   await expect(page.getByText('Room connected', { exact: true })).toBeVisible();
   await expect(page.getByTestId('room-code')).toHaveValue(code);
-  await page.getByRole('button', { name: 'My account', exact: true }).first().click();
+  await page.getByRole('button', { name: /^Profile for / }).first().click();
   await expect(page).toHaveURL(/\/account$/);
   await page.getByLabel('Nickname', { exact: true }).fill('A little Alex');
   await page.getByRole('button', { name: 'rose avatar', exact: true }).click();
@@ -31,13 +32,16 @@ test('guest upgrades in the room, saves a profile, signs out, and signs back in'
   expect(results.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.failureSummary) }))).toEqual([]);
   await page.screenshot({ path: 'test-results/account-desktop.png', fullPage: true });
   await page.getByRole('button', { name: 'Sign out & keep my guest seat' }).click();
-  await expect(page.getByRole('heading', { name: 'A space that remembers you.' })).toBeVisible();
+  await expect(page.getByText('Room connected', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Sign in', exact: true }).first().click();
   const login = page.getByRole('dialog', { name: 'Sign in to Just Us' });
   await login.getByLabel('Username', { exact: true }).fill(username); await login.getByLabel('Password', { exact: true }).fill('a unique test password');
   await login.getByRole('button', { name: 'Sign in to my account' }).click();
+  await page.getByRole('button', { name: 'Profile for A little Alex', exact: true }).click();
   await expect(page.getByLabel('Nickname', { exact: true })).toHaveValue('A little Alex');
-  await page.getByRole('button', { name: 'Back to dashboard', exact: true }).first().click();
+  // Signing up preserves the guest seat without converting the room to a saved room.
+  await page.goto(roomUrl);
   await expect(page.getByTestId('room-code')).toHaveValue(code);
   await expect(page.getByRole('heading', { name: /A little Alex/ })).toBeVisible();
 });
