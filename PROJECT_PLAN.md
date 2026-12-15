@@ -440,7 +440,7 @@ Do not conclude “popular means nobody owns it.” Trademarks protect source-id
 
 Practical checklist per game:
 
-1. Write our own code and rules text; do not copy an existing site's source, screenshots, board styling, prompts, or sound effects.
+1. Create original code, rules text, screenshots, board styling, prompts and sound effects for this project.
 2. Use original/appropriately licensed characters and artwork. Familiar film/cartoon characters are not automatically available because this is a small game.
 3. Keep an asset ledger recording source, author, licence version, commercial-use permissions, modifications, and required attribution. “Free download” is not a licence.
 4. Review software dependencies for commercial redistribution/use obligations; paid products can use many open-source packages, but licence conditions vary.
