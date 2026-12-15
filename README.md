@@ -62,4 +62,4 @@ No deployment is performed by the maintenance checks. Consult [deployment docume
 
 ## Licensing
 
-The repository has no project-wide open-source license. Existing licensing status is preserved. Dependency licenses and source-generated artwork provenance are documented in [third-party notices](docs/THIRD_PARTY_NOTICES.md). Distribution does not grant rights beyond those held by the repository owner or supplied by dependencies.
+Original application source, documentation and source-generated artwork owned by the repository owner are licensed under the [MIT License](LICENSE). Third-party dependencies, branding and historical third-party reference images retain their respective rights and are not relicensed. See [third-party notices](docs/THIRD_PARTY_NOTICES.md) for details.
