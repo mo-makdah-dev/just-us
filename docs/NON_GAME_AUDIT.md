@@ -60,7 +60,7 @@ This completes a bounded non-game private-beta audit, not a claim that all possi
 
 - TypeScript and the compiled server/frontend build passed.
 - Coverage comprises 75 server/unit/integration cases and ten compiled independent-browser scenarios. Local checks passed, including the new phone controls and automated WCAG AA checks. The final phone security layout was visually inspected.
-- GitHub run 38948143481 passed build, server tests, dependency audit and all browser scenarios on release commit 8db38f5. The DPAPI case is Windows-only.
+- Historical GitHub verification passed build, server tests, dependency audit and all browser scenarios on release commit `8db38f5`. The DPAPI case is Windows-only.
 - Dependency audit reported zero known vulnerabilities.
 - Deployed release commit 8db38f5 to the existing free Render service after its encrypted pre-deploy snapshot. Hosted PostgreSQL readiness passed.
 - The focused HTTPS check passed member removal, cached-response redaction, fresh unauthorized-action denial, own-message deletion, owner history cleanup, credential-free account export, both-code revocation and session rotation preserving the saved room. Temporary test accounts and their owned room were deleted.

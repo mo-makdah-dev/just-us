@@ -22,4 +22,4 @@ Use the matching localhost port consistently. Username/password registration and
 
 After `npm run build`, run `npm run start:local` for the compiled application. `npm start` is the deployment entry point and honors deployment configuration; it is not the isolated entry point. `dev:online` and Start Just Us Online.cmd intentionally access hosted data. Do not use them for local verification.
 
-For a fresh dataset, choose a new local dataset name. Do not copy personal or production database files into the isolated directory. Local storage directories and database files must not be symbolic links.
+To start with empty local state, set `JUST_US_LOCAL_DATABASE` to a new dataset name. Storage stays beneath `.runtime/isolated`, and startup rejects symbolic links for storage directories and database files.

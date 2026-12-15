@@ -16,7 +16,7 @@ const port = listener.address().port; await new Promise(resolve => listener.clos
 const origin = `http://localhost:${port}`;
 const sentinel = join(temporary, 'personal.sqlite');
 writeFileSync(sentinel, 'untouched synthetic sentinel');
-writeFileSync(join(temporary, '.env'), 'DATABASE_URL=postgres://synthetic:synthetic@invalid.example/private\nAPP_ORIGIN=https://invalid.example\nSUPABASE_URL=https://invalid.example\n');
+writeFileSync(join(temporary, '.env'), 'DATABASE_URL=not-a-database-url\nAPP_ORIGIN=https://invalid.example\nSUPABASE_URL=https://invalid.example\n');
 mkdirSync(join(temporary, 'dist'), { recursive: true }); cpSync(join(root, 'dist/web'), join(temporary, 'dist/web'), { recursive: true });
 if (development) {
   cpSync(join(root, 'package.json'), join(temporary, 'package.json'));
@@ -26,7 +26,7 @@ if (development) {
   symlinkSync(join(root, 'node_modules'), join(temporary, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   writeFileSync(join(temporary, 'apps/web/.env.local'), 'VITE_LOCAL_ONLINE_DATA=true\n');
 }
-const env = { ...process.env, NODE_ENV: 'production', DATABASE_URL: 'postgres://synthetic:synthetic@invalid.example/private', DATABASE_CA_FILE: '/invalid', SQLITE_PATH: sentinel, SUPABASE_URL: 'https://invalid.example', SUPABASE_PUBLISHABLE_KEY: 'synthetic-invalid', HOST: '0.0.0.0', PORT: '1', APP_ORIGIN: 'https://invalid.example', TRUST_PROXY: '1', VITE_LOCAL_ONLINE_DATA: 'true', JUST_US_LOCAL_PORT: String(port), JUST_US_LOCAL_DATABASE: 'verification', JUST_US_TEST_MODE: '1' };
+const env = { ...process.env, NODE_ENV: 'production', DATABASE_URL: 'not-a-database-url', DATABASE_CA_FILE: '/invalid', SQLITE_PATH: sentinel, SUPABASE_URL: 'https://invalid.example', SUPABASE_PUBLISHABLE_KEY: 'synthetic-invalid', HOST: '0.0.0.0', PORT: '1', APP_ORIGIN: 'https://invalid.example', TRUST_PROXY: '1', VITE_LOCAL_ONLINE_DATA: 'true', JUST_US_LOCAL_PORT: String(port), JUST_US_LOCAL_DATABASE: 'verification', JUST_US_TEST_MODE: '1' };
 let server, browser;
 async function start() {
   const args = development ? ['--import', pathToFileURL(join(root, 'node_modules/tsx/dist/loader.mjs')).href, join(root, 'scripts/isolated.ts')] : [join(root, 'dist/server/scripts/isolated.js'), '--compiled'];
