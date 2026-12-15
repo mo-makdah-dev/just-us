@@ -10,4 +10,4 @@
 - Only tic-tac-toe is implemented. Stored scores require accounts. Additional game descriptions in historical plans are not implemented capabilities.
 - SQLite uses Node.js 24's experimental built-in API and exclusive storage ownership. Two app processes must not share one SQLite dataset.
 - Native mobile devices, all browser engines and every hosting proxy are not covered by Chromium automation.
-- There is no project-wide open-source license. Five removed reference-site screenshots remain in authentic Git history; the source package contains no Git history or reference screenshots. See [third-party notices](THIRD_PARTY_NOTICES.md).
+- Project-owned source is available under the [MIT License](../LICENSE). Five removed reference-site screenshots remain in authentic Git history; the source package contains no Git history or reference screenshots. See [third-party notices](THIRD_PARTY_NOTICES.md).
