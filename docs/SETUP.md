@@ -1,3 +1,5 @@
+> Current local setup: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md). Ordinary `npm run dev` is isolated; online commands below are explicit hosted operations.
+
 # What you need to set up
 
 **The free hosted experiment is now set up.** Visit https://just-us-c7ee609b.onrender.com. See [HOSTED_RELEASE.md](HOSTED_RELEASE.md) for results and your testing steps. The following instructions remain for local development or a future fresh deployment.
@@ -8,9 +10,9 @@ Updated October 16, 2026. Local experimentation is ready without external accoun
 
 Install Node 24 and run `npm ci` in a fresh checkout, then run `npm run dev:isolated` and visit **http://localhost:3210**. Follow [isolated development](OFFLINE_DEVELOPMENT.md) for Linux and offline setup. Use your normal browser for one person and a private/incognito window for the second. Do not use two ordinary tabs to simulate two people.
 
-`Start Just Us.cmd` and `npm run dev` now run an **online-data preview** backed by the hosted production service. They are not the isolated setup described in this section.
+`Start Just Us Online.cmd` and `npm run dev:online` now run an **online-data preview** backed by the hosted production service. They are not the isolated setup described in this section.
 
-Local rooms and free username accounts are stored under `%LOCALAPPDATA%/JustUs/rooms.sqlite` on Windows. Existing temporary room data is copied automatically on first startup; the original is retained. Use `SQLITE_PATH` in `.env` to override the location. Do not put runtime databases in the source repository or OneDrive.
+Isolated rooms and username accounts are stored in `.runtime/isolated/development.sqlite`. Use `JUST_US_LOCAL_DATABASE` for a separate dataset; inherited database paths and environment files are ignored. See the current local guide for the complete separation from hosted configuration.
 
 Nothing in this version requires Google, Facebook, Stripe, Supabase Auth, email, a domain purchase, or a paid plan.
 

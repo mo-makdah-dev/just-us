@@ -6,9 +6,10 @@ import { createApplication } from './app.js';
 import { postgresStorage, sqliteStorage } from './storage.js';
 import { Rooms } from './rooms.js';
 
-if (existsSync('.env')) process.loadEnvFile('.env');
+const isolated = process.env.JUST_US_ISOLATED === '1';
+if (!isolated && existsSync('.env')) process.loadEnvFile('.env');
 // Render uploads this server-only secret file through its authenticated CLI.
-if (existsSync('/etc/secrets/just-us.env')) process.loadEnvFile('/etc/secrets/just-us.env');
+if (!isolated && existsSync('/etc/secrets/just-us.env')) process.loadEnvFile('/etc/secrets/just-us.env');
 const production = process.env.NODE_ENV === 'production';
 const port = Number(process.env.PORT || 3210);
 const origin = process.env.APP_ORIGIN || (production ? process.env.RENDER_EXTERNAL_URL : undefined) || `http://localhost:${port}`;
@@ -30,12 +31,13 @@ const storage = process.env.DATABASE_URL
       finally { await temporary.close(); }
     } })
   : sqliteStorage(dbPath);
-const application = await createApplication(storage, { origin, production,
+const application = await createApplication(storage, { origin, production, isolated,
   // The whole browser suite shares localhost; keep its synthetic accounts from
   // spending one shared IP's production authentication budget. Never used live.
   testAuthIpLimit: process.env.NODE_ENV === 'test' ? 200 : undefined,
   testApiIpLimit: process.env.NODE_ENV === 'test' ? 2000 : undefined,
   testRoomIpLimit: process.env.NODE_ENV === 'test' ? 200 : undefined,
+  testHandshakeIpLimit: process.env.NODE_ENV === 'test' ? 300 : undefined,
   google: process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY ? { url: process.env.SUPABASE_URL, key: process.env.SUPABASE_PUBLISHABLE_KEY } : undefined,
   trustProxy: Number(process.env.TRUST_PROXY || 0),
   frontend: process.argv.includes('--dev') ? undefined : resolve('dist/web'),
@@ -43,7 +45,7 @@ const application = await createApplication(storage, { origin, production,
 let vite: Awaited<ReturnType<typeof import('vite')['createServer']>> | undefined;
 if (process.argv.includes('--dev')) {
   const { createServer } = await import('vite');
-  vite = await createServer({ configFile: resolve('apps/web/vite.config.ts'), server: { middlewareMode: true, hmr: { server: application.http } }, appType: 'spa' });
+  vite = await createServer({ configFile: resolve('apps/web/vite.config.ts'), ...(isolated ? { envDir: false, define: { 'import.meta.env.VITE_LOCAL_ONLINE_DATA': JSON.stringify('false') } } : {}), server: { middlewareMode: true, hmr: { server: application.http } }, appType: 'spa' });
   application.app.use(vite.middlewares);
 }
 application.http.listen(port, process.env.HOST || '127.0.0.1', () => {

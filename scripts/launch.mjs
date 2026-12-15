@@ -3,15 +3,17 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-if (existsSync('.env')) process.loadEnvFile('.env');
-const port = Number(process.env.PORT || 3210);
+const online = process.argv.includes('--online');
+if (online && existsSync('.env')) process.loadEnvFile('.env');
+const port = Number((online ? process.env.PORT : process.env.JUST_US_LOCAL_PORT) || 3210);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT must be between 1 and 65535.');
 const url = `http://localhost:${port}`;
+const wanted = online ? 'online' : 'isolated';
 async function probe() {
   try {
     const response = await fetch(`${url}/health`, { signal: AbortSignal.timeout(1500) });
     const body = await response.json().catch(() => null);
-    return body?.ok === true && body?.service === 'just-us' ? (body.mode === 'online-data' ? 'ours' : 'isolated') : 'occupied';
+    return body?.ok === true && body?.service === 'just-us' ? (body.mode === 'online-data' ? 'online' : body.mode === 'isolated' ? 'isolated' : 'occupied') : 'occupied';
   } catch (error) {
     return error?.cause?.code === 'ECONNREFUSED' ? 'absent' : 'occupied';
   }
@@ -25,18 +27,18 @@ function openBrowser() {
   opener.unref();
 }
 const status = await probe();
-if (status === 'ours') {
+if (status === wanted) {
   console.log('Just Us is already running. Reusing the existing server.');
   openBrowser();
-} else if (status === 'isolated') {
-  console.error('The isolated server is running. Close it and start Just Us again to use online data.');
+} else if (status === 'online' || status === 'isolated') {
+  console.error('A Just Us server in another mode is running. Stop it before switching between isolated and online data.');
   process.exitCode = 1;
 } else if (status === 'occupied') {
   console.error(`Another service is using port ${port}, or the existing server is not responding. Close it and try again.`);
   process.exitCode = 1;
 } else {
-  console.log('Starting Just Us. Keep this window open while testing.');
-  const server = spawn(process.execPath, ['--import', 'tsx', 'scripts/live-preview.ts'], { stdio: 'inherit', windowsHide: true });
+  console.log(online ? 'Starting ONLINE preview: changes affect hosted production data.' : 'Starting isolated Just Us with local SQLite.');
+  const server = spawn(process.execPath, ['--import', 'tsx', online ? 'scripts/live-preview.ts' : 'scripts/isolated.ts'], { stdio: 'inherit', windowsHide: true });
   let stopped = false;
   server.on('exit', code => { stopped = true; process.exitCode = code ?? 1; });
   server.on('error', error => { stopped = true; console.error(error.message); process.exitCode = 1; });
@@ -44,7 +46,7 @@ if (status === 'ours') {
   process.on('SIGTERM', () => server.kill('SIGTERM'));
   let ready = false;
   for (let attempt = 0; attempt < 120 && !stopped; attempt++) {
-    if (await probe() === 'ours') { ready = true; break; }
+    if (await probe() === wanted) { ready = true; break; }
     await new Promise(resolve => setTimeout(resolve, 500));
   }
   if (ready && !stopped) openBrowser();

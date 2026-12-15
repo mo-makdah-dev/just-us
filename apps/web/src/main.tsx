@@ -215,7 +215,10 @@ function App() {
     setConnection('connecting');
     client.on('session', (data: SessionView) => {
       const oldRoom = roomRef.current;
-      if (oldRoom && !data.room && !busyRef.current) setNotice('Your room has ended or its reserved seat has expired. You can start a fresh one.');
+      if (oldRoom && !data.room && !busyRef.current) {
+        setNotice('Your room has ended or its reserved seat has expired. You can start a fresh one.');
+        if (location.pathname === '/room/' + oldRoom.id) writeRoute(data.account ? '/dashboard' : '/', true);
+      }
       setSession(data); setConnection('online');
       window.dispatchEvent(new Event('just-us-session'));
     });

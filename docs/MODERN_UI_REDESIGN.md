@@ -9,13 +9,13 @@ The user explicitly corrected the initial dark direction: this is a couples webs
 
 ## Research and sample board
 
-Primary visual direction: Paired (https://www.paired.com/articles/paired-new-look), its warm purple couples-first identity and original illustrations, plus Headspace (https://developer.apple.com/news/?id=fkfnhq8u) for friendly approachable interaction. Paired/headspace sample screenshots are saved alongside the earlier secondary references.
+Primary visual direction: Paired (https://www.paired.com/articles/paired-new-look), its warm purple couples-first identity and original illustrations, plus Headspace (https://developer.apple.com/news/?id=fkfnhq8u) for friendly approachable interaction. Third-party sample screenshots were removed because redistribution permission was not documented.
 
-Public references were reviewed and captured locally in `docs/design-references/`:
+Public source links are retained as design context; their screenshots are not distributed:
 
-- Linear — https://linear.app/ — compact product navigation, restrained contrast, consistent type scale, and secondary actions kept quiet. Screenshot: linear.png. The first screenshot captured its navigation while animated content was still loading; it is not a complete product screenshot.
-- Discord — https://discord.com/ and https://discord.com/blog/server-activities-games-voice-watch-together — social gaming as the main activity, strong hierarchy and people/presence beside the experience. Screenshot: discord.png.
-- Gather — https://www.gather.town/virtual-office and https://support.gather.town/articles/3602925011-participants-panel-overview — the room as a place, with identifiable people and clear presence. Screenshot: gather.png.
+- Linear — https://linear.app/ — compact product navigation, restrained contrast, consistent type scale, and secondary actions kept quiet.
+- Discord — https://discord.com/ and https://discord.com/blog/server-activities-games-voice-watch-together — social gaming as the main activity, strong hierarchy and people/presence beside the experience.
+- Gather — https://www.gather.town/virtual-office and https://support.gather.town/articles/3602925011-participants-panel-overview — the room as a place, with identifiable people and clear presence.
 - Material canonical layouts — https://m3.material.io/foundations/layout/canonical-examples/overview — adapt the content/navigation arrangement by available width rather than shrinking a desktop layout.
 
 These are references, not templates to copy or assets to reuse. Existing avatars and original code-native room scenes will be retained and integrated. No packages, fonts or browser runtimes need installation.

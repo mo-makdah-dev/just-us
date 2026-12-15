@@ -81,6 +81,6 @@ npm run backup -- C:/path/to/private/just-us-backup.json
 npm run restore -- C:/path/to/private/just-us-backup.json --confirm-restore
 ```
 
-The tools honor `.env`, `SQLITE_PATH`, `DATABASE_URL`, and `DATABASE_CA_FILE`. Restoration validates the backup on an isolated database before opening the target, backs up the previous target, and then writes the validated state. Users must sign in again after restore. Backups contain private profiles, relationship labels, and credential hashes: restrict access, encrypt off-host copies, and define retention. Deleting an account removes it from live state; older backup copies expire through the documented retention/operations process.
+The tools honor `.env`, `SQLITE_PATH`, `DATABASE_URL`, and `DATABASE_CA_FILE`. Restoration validates the backup on an isolated database before opening the target, backs up the previous target, and then writes the validated state. Restore clears all rooms (including saved account rooms), sessions and invitations. Accounts and their recoverable profiles remain; users must sign in again after restore. Backups contain private profiles, relationship labels, and credential hashes: restrict access, encrypt off-host copies, and define retention. Deleting an account removes it from live state; older backup copies expire through the documented retention/operations process.
 
 For external configuration, see [SETUP.md](SETUP.md) and [ACCOUNT_SETUP.md](ACCOUNT_SETUP.md).

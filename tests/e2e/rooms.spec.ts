@@ -78,6 +78,7 @@ test('invitation links join on a 320px screen and dialogs support keyboard navig
   const token = await a.evaluate(() => { const key = Object.keys(sessionStorage).find(k => k.startsWith('just-us-invite:'))!; return sessionStorage.getItem(key); });
   await b.goto(`/#invite=${token}`); await expect(b.getByRole('dialog')).toBeVisible();
   await expect(b).not.toHaveURL(/#invite/);
+  await b.getByRole('button', { name: 'Join as a guest', exact: true }).click();
   await b.getByLabel('What should we call you?').fill('Robin');
   await b.getByRole('button', { name: 'Join as a visitor' }).click();
   await expect(b.getByText('Room connected', { exact: true })).toBeVisible();
