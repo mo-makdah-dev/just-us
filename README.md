@@ -56,10 +56,14 @@ See [architecture](docs/ARCHITECTURE.md), [known limitations](docs/KNOWN_LIMITAT
 
 ## Hosted operation is explicit
 
+Set `JUST_US_ONLINE_ORIGIN` to your own HTTPS website origin before using online preview or the Google setup helper. No shared deployment address is supplied. See [online preview configuration](docs/LOCAL_ONLINE_DATA.md).
+
 `npm run dev:online` and **Start Just Us Online.cmd** preview the hosted API and affect live data. They require internet. `npm start` is the deployment entry point and consumes explicit deployment configuration; use `start:local` for an isolated build. `cloud`, Google setup and `hosted-*` scripts perform external operations and are outside local verification.
 
 No deployment is performed by the maintenance checks. Consult [deployment documentation](docs/FREE_DEPLOYMENT.md) and [online preview](docs/LOCAL_ONLINE_DATA.md) before intentionally using hosted services.
 
 ## Licensing
+
+The [source and test-data review](docs/SOURCE_REVIEW.md) documents retained synthetic credentials and source-package exclusions.
 
 Original application source, documentation and source-generated artwork owned by the repository owner are licensed under the [MIT License](LICENSE). Third-party dependencies, branding and historical third-party reference images retain their respective rights and are not relicensed. See [third-party notices](docs/THIRD_PARTY_NOTICES.md) for details.

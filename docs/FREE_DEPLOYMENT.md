@@ -1,10 +1,12 @@
+> Deployment addresses and resource identifiers in this historical document are illustrative placeholders. Configure your own deployment explicitly.
+
 > Current local setup: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md). Ordinary `npm run dev` is isolated; online commands below are explicit hosted operations.
 
 # Your free online experiment
 
 Checked October 16, 2026. You already have GitHub. You still need Render and Supabase accounts. Keep both on their **Free** plans. No domain purchase is needed.
 
-**This project is now hosted and verified.** Open https://just-us-c7ee609b.onrender.com and see [HOSTED_RELEASE.md](HOSTED_RELEASE.md). The setup instructions below are retained for rebuilding the experiment.
+**This project is now hosted and verified.** Open https://your-app.example.invalid and see [HOSTED_RELEASE.md](HOSTED_RELEASE.md). The setup instructions below are retained for rebuilding the experiment.
 
 **Recommended: use the [automated CLI setup](CLI_SETUP.md).** The tools are installed. Open `Connect Just Us.cmd`, approve the three sign-ins and confirm your Supabase organization is Free. The assistant can create the private repository and hosted resources. The dashboard instructions below are a manual fallback.
 

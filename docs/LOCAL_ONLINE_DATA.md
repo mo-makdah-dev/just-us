@@ -2,7 +2,14 @@
 
 # Local frontend with online data
 
-Run `npm run dev:online` or double-click `Start Just Us Online.cmd`, then open http://localhost:3210.
+Configure your own hosted origin explicitly, then run the preview and open http://localhost:3210:
+
+```powershell
+$env:JUST_US_ONLINE_ORIGIN = 'https://your-app.example.invalid'
+npm run dev:online
+```
+
+Replace the illustrative `.invalid` address with your own deployment. Bash uses `export JUST_US_ONLINE_ORIGIN=https://your-app.example.invalid`. The value must be an HTTPS origin without a username, password, path, query or fragment. Missing configuration stops startup before a server or proxy is created. **Start Just Us Online.cmd** inherits the same environment variable when launched from a configured shell.
 
 The local frontend forwards API and Socket.IO traffic over verified HTTPS to the hosted service. That server remains the sole writer to the live PostgreSQL database. Accounts, rooms and profile changes use real online data. No database credentials are copied into frontend code.
 

@@ -1,8 +1,9 @@
 import { createServer, type ProxyOptions } from 'vite';
 import { resolve } from 'node:path';
+import { onlineOrigin } from './online-origin.js';
 
 // The hosted server remains the only authority for shared room state.
-const target = 'https://just-us-c7ee609b.onrender.com';
+const target = onlineOrigin();
 const port = Number(process.env.PORT || 3210);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid local port.');
 const localOrigin = `http://localhost:${port}`;

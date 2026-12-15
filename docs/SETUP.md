@@ -1,8 +1,10 @@
+> Deployment addresses and resource identifiers in this historical document are illustrative placeholders. Configure your own deployment explicitly.
+
 > Current local setup: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md). Ordinary `npm run dev` is isolated; online commands below are explicit hosted operations.
 
 # What you need to set up
 
-**The free hosted experiment is now set up.** Visit https://just-us-c7ee609b.onrender.com. See [HOSTED_RELEASE.md](HOSTED_RELEASE.md) for results and your testing steps. The following instructions remain for local development or a future fresh deployment.
+**The free hosted experiment is now set up.** Visit https://your-app.example.invalid. See [HOSTED_RELEASE.md](HOSTED_RELEASE.md) for results and your testing steps. The following instructions remain for local development or a future fresh deployment.
 
 Updated October 16, 2026. Local experimentation is ready without external accounts. The assistant handles code, commands, configuration, and verification; you guide and test. You only need to perform account sign-in/consent or provide access where a service requires your ownership.
 

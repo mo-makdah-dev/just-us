@@ -1,0 +1,11 @@
+# Keep local agent instructions out of source archives even if accidentally tracked.
+AGENTS.md export-ignore
+SKILL.md export-ignore
+**/.agents/** export-ignore
+**/.codex/** export-ignore
+**/.claude/** export-ignore
+**/.cursor/** export-ignore
+/skills/** export-ignore
+/.github/agents/** export-ignore
+/.github/prompts/** export-ignore
+/.github/copilot-instructions.md export-ignore

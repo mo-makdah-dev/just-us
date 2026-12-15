@@ -1,3 +1,5 @@
+> Deployment addresses and resource identifiers in this historical document are illustrative placeholders. Configure your own deployment explicitly.
+
 > Historical implementation record. This document describes its original phase. The current application includes tic-tac-toe single matches, knockout tournaments, leagues and spectators. See [current architecture](ARCHITECTURE.md), [local development](LOCAL_DEVELOPMENT.md) and [verification](REPOSITORY_READINESS.md).
 
 # Non-game completeness audit — October 16, 2026
@@ -65,4 +67,4 @@ This completes a bounded non-game private-beta audit, not a claim that all possi
 - Deployed release commit 8db38f5 to the existing free Render service after its encrypted pre-deploy snapshot. Hosted PostgreSQL readiness passed.
 - The focused HTTPS check passed member removal, cached-response redaction, fresh unauthorized-action denial, own-message deletion, owner history cleanup, credential-free account export, both-code revocation and session rotation preserving the saved room. Temporary test accounts and their owned room were deleted.
 - Local preview was restarted with the final compiled build and existing SQLite data. No new external configuration is required.
-- Live URL: https://just-us-c7ee609b.onrender.com. Refresh existing tabs for the new controls.
+- Live URL: https://your-app.example.invalid. Refresh existing tabs for the new controls.

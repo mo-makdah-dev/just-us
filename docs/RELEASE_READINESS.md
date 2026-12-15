@@ -1,8 +1,10 @@
+> Deployment addresses and resource identifiers in this historical document are illustrative placeholders. Configure your own deployment explicitly.
+
 # Just Us — non-game release candidate
 
 Current room rules and audit results: [ROOMS_V2_RELEASE.md](ROOMS_V2_RELEASE.md) and [NON_GAME_AUDIT.md](NON_GAME_AUDIT.md).
 
-October 16, 2026. The private experiment is deployed at https://just-us-c7ee609b.onrender.com. Hosted TLS, database privacy/persistence, independent browser rooms and a real Render redeploy passed. See [HOSTED_RELEASE.md](HOSTED_RELEASE.md). This is not a certification of a fully operated public service.
+October 16, 2026. The private experiment is deployed at https://your-app.example.invalid. Hosted TLS, database privacy/persistence, independent browser rooms and a real Render redeploy passed. See [HOSTED_RELEASE.md](HOSTED_RELEASE.md). This is not a certification of a fully operated public service.
 
 ## What you can test now
 
