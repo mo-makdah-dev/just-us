@@ -2,7 +2,7 @@
 
 ## Provisioning requires package access
 
-Use Node.js 24.x, npm and a fresh source checkout. Install with `npm ci` while an npm mirror or populated cache is available. The mirror must serve the exact locked package tarballs, including optional Linux-native Rollup, esbuild and embedded PostgreSQL packages. Do not copy Windows node_modules to Linux. `npm ci --offline` requires a complete matching npm cache.
+Provision Node.js 24.x and npm, then run `npm ci` in a fresh Linux checkout using an npm mirror or populated cache. Installation resolves the locked platform-specific packages, including native Rollup, esbuild and embedded PostgreSQL components. Windows and Linux use separate dependency installations. `npm ci --offline` uses a fully populated matching cache.
 
 Browser tests require the matching Playwright Chromium distribution and Linux shared libraries. During image provisioning, run `npx playwright install --with-deps chromium`, or use a preprovisioned PLAYWRIGHT_BROWSERS_PATH. Browser downloads are separate from npm mirrors. Installation, browser provisioning and online advisory queries are not offline runtime operations.
 
